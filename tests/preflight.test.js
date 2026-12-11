@@ -83,6 +83,7 @@ test("the preflight: every piece of the best run there passes; each one missing 
       [{ left: async () => 1.2 }, /\$1\.20 of its daily cap left; a make's voice spends up to \$3/],
       [{ vault: { ...allGood().vault, ready: async () => null, reason: () => "the vault answered HTTP 403: this key was not sold" } }, /the asset vault is not there: the vault answered HTTP 403/],
       [{ command: async () => "" }, /the vault's command \(lib\/vaultTool\.js\), run as a session runs it, answered no row to a search/],
+      [{ command: async () => "id kind pack caption tags measures type\nwhoosh-1 sfx p whoosh wav" }, /the vault's command \(lib\/vaultTool\.js\), run as a session runs it, answered no row to a search/],
       [{ vault: { ...allGood().vault, localCount: () => null } }, /Moving Image Archive's index \(state\/vault\/mia\.jsonl\) is not on this copy/],
       [{ archive: async () => 0 }, /Moving Image Archive's search did not answer/],
       [{ gold: () => ["gold-past-glory-empty-cabs"] }, /1 gold reel\(s\) have a study but no breakdown\.json: gold-past-glory-empty-cabs/],
